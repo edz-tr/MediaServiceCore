@@ -41,6 +41,9 @@ internal data class MediaItemMetadataImpl(private val watchNextResult: WatchNext
     private val liveChatKeyItem by lazy {
         watchNextResult.getLiveChatToken()
     }
+    private val isLiveChatReplayItem by lazy {
+        watchNextResult.isLiveChatReplay()
+    }
     private val commentsKeyItem: String? by lazy {
         commentsPanel?.getTopCommentsToken()
     }
@@ -152,7 +155,7 @@ internal data class MediaItemMetadataImpl(private val watchNextResult: WatchNext
     }
 
     private val isLiveStream by lazy {
-        videoMetadata?.isLive() ?: (liveChatKeyItem != null)
+        videoMetadata?.isLive() ?: (liveChatKeyItem != null && !isLiveChatReplayItem)
     }
 
     private val playlistInfoItem by lazy {
@@ -255,6 +258,10 @@ internal data class MediaItemMetadataImpl(private val watchNextResult: WatchNext
 
     override fun getLiveChatKey(): String? {
         return liveChatKeyItem
+    }
+
+    override fun isLiveChatReplay(): Boolean {
+        return isLiveChatReplayItem
     }
 
     override fun getCommentsKey(): String? {
