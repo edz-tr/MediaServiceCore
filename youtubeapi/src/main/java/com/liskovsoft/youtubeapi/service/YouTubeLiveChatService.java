@@ -32,4 +32,17 @@ class YouTubeLiveChatService implements LiveChatService {
             emitter.onComplete();
         });
     }
+
+    @Override
+    public Observable<ChatItem> openLiveChatReplayObserve(String chatKey, PositionProvider positionProvider) {
+        return RxHelper.createLong(emitter -> {
+            mLiveChatServiceInt.openLiveChatReplay(
+                    chatKey,
+                    () -> positionProvider != null ? positionProvider.getPositionMs() : 0L,
+                    emitter::onNext
+            );
+
+            emitter.onComplete();
+        });
+    }
 }
