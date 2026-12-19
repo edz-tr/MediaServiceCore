@@ -5,7 +5,13 @@ import com.liskovsoft.youtubeapi.common.models.gen.ThumbnailItem
 
 internal data class LiveChatAction(
     val addBannerToLiveChatCommand: AddBannerToLiveChatCommand?,
-    val addChatItemAction: AddChatItemAction?
+    val addChatItemAction: AddChatItemAction?,
+    val replayChatItemAction: ReplayChatItemAction?
+)
+
+internal data class ReplayChatItemAction(
+    val actions: List<LiveChatAction?>?,
+    val videoOffsetTimeMsec: String?
 )
 
 internal data class AddBannerToLiveChatCommand(
@@ -25,7 +31,8 @@ internal data class LiveChatTextMessageRenderer(
     val authorName: TextItem?,
     val authorPhoto: ThumbnailItem?,
     val id: String?,
-    val authorExternalChannelId: String?
+    val authorExternalChannelId: String?,
+    val timestampText: TextItem?
 )
 
 internal data class LiveChatBannerHeaderRendererItem(
