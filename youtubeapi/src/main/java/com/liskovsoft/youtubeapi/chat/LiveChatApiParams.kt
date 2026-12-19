@@ -7,4 +7,12 @@ internal object LiveChatApiParams {
         val chatData = String.format("\"continuation\":\"%s\"", chatKey)
         return PostDataHelper.createQueryTV(chatData)
     }
+
+    fun getLiveChatReplayQuery(chatKey: String, playerOffsetMs: Long): String {
+        val chatData = String.format(
+            "\"continuation\":\"%s\",\"currentPlayerState\":{\"playerOffsetMs\":\"%d\"}",
+            chatKey, playerOffsetMs
+        )
+        return PostDataHelper.createQueryTV(chatData)
+    }
 }
