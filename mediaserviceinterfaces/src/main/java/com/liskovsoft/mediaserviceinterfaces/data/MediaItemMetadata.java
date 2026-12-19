@@ -22,6 +22,9 @@ public interface MediaItemMetadata {
     boolean isSubscribed();
     boolean isLive();
     String getLiveChatKey();
+    default boolean isLiveChatReplay() {
+        return false;
+    }
     String getCommentsKey();
     boolean isUpcoming();
     String getChannelId();
